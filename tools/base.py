@@ -8,12 +8,19 @@ needs to be imported here and added to the ALL_TOOLS variable. the Agent will fi
 from langchain_core.tools import BaseTool
 
 # tools import
-from tools.web_search import web_search
+from tools.code_executor import execute_python
+from tools.file_manager import file_info, list_directory, read_file, write_file
 from tools.time_tool import get_current_time
+from tools.web_search import web_search
 
 ALL_TOOLS: list[BaseTool] = [
     web_search,
     get_current_time,
+    read_file,
+    write_file,
+    list_directory,
+    file_info,
+    execute_python,
     # NOTE: add here new tools found
 ]
 
