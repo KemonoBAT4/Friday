@@ -6,7 +6,7 @@ env/
 # env file
 .env
 
-# cardinal's memory + database
+# friday's memory + database
 data/
 
 # python

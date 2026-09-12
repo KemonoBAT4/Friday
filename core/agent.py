@@ -1,12 +1,12 @@
 """
-core/agent.py  —  Cardinal Agent Core
+core/agent.py  —  Friday Agent Core
 
 Graphs' flow:
 
   START
     │
     ▼
-  cardinal_node  ──► (hsa tool_calls?)  ──► tools_node
+  friday_node  ──► (hsa tool_calls?)  ──► tools_node
     ▲                      │ no                │
     │                      ▼                   │
     │                     END                  │
@@ -26,7 +26,7 @@ from langgraph.checkpoint.memory import MemorySaver
 
 from config.settings import Settings
 from core.llm import LLMBackend
-from core.personality import CARDINAL_SYSTEM_PROMPT
+from core.personality import FRIDAY_SYSTEM_PROMPT
 from tools.base import get_tools
 
 logger = logging.getLogger(__name__)
@@ -39,7 +39,7 @@ def build_agent(
     checkpointer   : typing.Any | None           = None,
 ):
     """
-    Builds and compiles the Cardinal LangGraph graph.
+    Builds and compiles the Friday LangGraph graph.
 
     Args:
         settings:        configurazione dal .env
@@ -55,9 +55,9 @@ def build_agent(
     tools = get_tools()
     llm_with_tools = backend.with_tools(tools)
 
-    def cardinal_node(state: MessagesState) -> dict:
+    def friday_node(state: MessagesState) -> dict:
         """
-        Cardinal node: injects the system prompt and calls the LLM.
+        Friday node: injects the system prompt and calls the LLM.
 
         The system prompt is not saved in the state (too redundant);
         it is prepended to the messages for each call.
@@ -72,7 +72,7 @@ def build_agent(
         )
 
         # builds the system prompt with relevant memories
-        system_content = CARDINAL_SYSTEM_PROMPT
+        system_content = FRIDAY_SYSTEM_PROMPT
         if memory_manager and last_human:
             memory_context = memory_manager.get_context(last_human.content)
 
@@ -85,7 +85,7 @@ def build_agent(
         response = llm_with_tools.invoke(messages)
 
         return {"messages": [response]}
-    # #enddef cardinal_node
+    # #enddef friday_node
 
     # LangGraph's ToolNode automatically executes all tool_calls
     # present in the latest AIMessage and adds the ToolMessages to the state
@@ -93,19 +93,19 @@ def build_agent(
 
     graph = StateGraph(MessagesState)
 
-    graph.add_node("cardinal", cardinal_node)
+    graph.add_node("friday", friday_node)
     graph.add_node("tools", tool_node)
 
-    graph.add_edge(START, "cardinal")
+    graph.add_edge(START, "friday")
 
     # tools_condition reads the last message:
     #   → "tools" if it contains tool_calls
     #   → END     if it is a direct response
-    graph.add_conditional_edges("cardinal", tools_condition)
+    graph.add_conditional_edges("friday", tools_condition)
 
-    # After each tool execution, the flow returns to the cardinal node
+    # After each tool execution, the flow returns to the friday node
     # to process the result and decide the next step
-    graph.add_edge("tools", "cardinal")
+    graph.add_edge("tools", "friday")
 
     # Uses SqliteSaver if provided, otherwise fallbacks to MemorySaver
     if checkpointer is None:

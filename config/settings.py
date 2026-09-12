@@ -5,7 +5,7 @@ from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
     """
-    Cardinal's configuration.
+    Friday's configuration.
     All the variables are read from the .env file or from the environment
     """
 
@@ -42,7 +42,7 @@ class Settings(BaseSettings):
 
     redis_url          : str = "redis://localhost:6379"
     chroma_persist_dir : str = "./data/chroma"
-    sqllite_path       : str = "./data/cardinal.db"
+    sqllite_path       : str = "./data/friday.db"
 
     #endregion ------------------------ MEMORY ------------------------ #
 

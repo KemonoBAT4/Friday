@@ -24,7 +24,7 @@ def execute_python(code: str, timeout: int = DEFAULT_TIMEOUT) -> str:
     Executes python code and returns the output
     Use this tool when the users asks to execute a script, calculate something,
     test a function / method or verify a result
-    
+
     Args:
         - code  : str -> the python code to execute (can also be on multiple rows)
         - timout: int -> max seconds of execution allowed
@@ -47,13 +47,13 @@ def execute_python(code: str, timeout: int = DEFAULT_TIMEOUT) -> str:
             text=True,
             timeout=timeout,
         )
- 
+
         output_parts = []
- 
+
         if result.stdout.strip():
             output_parts.append(f"**Output:**\n```\n{result.stdout.strip()}\n```")
         # #endif
- 
+
         if result.stderr.strip():
             label = "**Errori:**" if result.returncode != 0 else "**Warning:**"
             output_parts.append(f"{label}\n```\n{result.stderr.strip()}\n```")

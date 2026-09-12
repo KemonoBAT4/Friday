@@ -1,5 +1,5 @@
 """
-memory/manager.py - Coordinates the memory of Cardinal.
+memory/manager.py - Coordinates the memory of Friday.
 
 Responsabilities:
   1. get_context(query)           -> retrieves the relevant memories before each response
@@ -33,7 +33,7 @@ NON salvare:
 
 Scambio:
 UTENTE: {human}
-CARDINAL: {ai}
+FRIDAY: {ai}
 
 Rispondi SOLO con una lista di fatti brevi (uno per riga).
 Se non ci sono fatti rilevanti scrivi esattamente: NESSUNO

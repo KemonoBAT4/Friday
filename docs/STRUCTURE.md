@@ -1,4 +1,4 @@
-cardinal/
+friday/
 ├── main.py                    # Entry point (CLI/API/Voice mode)
 ├── .env
 ├── config/
@@ -6,7 +6,7 @@ cardinal/
 ├── core/
 │   ├── agent.py               # LangGraph StateGraph
 │   ├── planner.py             # Task decomposition
-│   ├── personality.py         # System prompt + Cardinal personality
+│   ├── personality.py         # System prompt + Friday personality
 │   └── context.py             # Context window management
 ├── interfaces/
 │   ├── voice/

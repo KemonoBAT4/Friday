@@ -1,5 +1,5 @@
 """
-tools/base.py - Centralized Registry of Cardinal's tools
+tools/base.py - Centralized Registry of Friday's tools
 
 When a new tool is added (file_manager, code_executor, ecc)
 needs to be imported here and added to the ALL_TOOLS variable. the Agent will find it automatically

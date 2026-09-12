@@ -1,5 +1,5 @@
 """
-main.py  —  Cardinal's entry point
+main.py  —  Friday's entry point
 
 Use case:
     python main.py           # starts the cli (default)
@@ -28,7 +28,7 @@ logger = logging.getLogger(__name__)
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Cardinal AI Assistant")
+    parser = argparse.ArgumentParser(description="Friday AI Assistant")
     parser.add_argument(
         "--mode",
         choices = ["cli", "api", "voice"],

@@ -12,10 +12,10 @@ from pathlib import Path
 
 from langgraph.checkpoint.sqlite import SqliteSaver
 
-# Unique persistent thread - every conversation made with cardinal
-THREAD_ID = "cardinal-main"
+# Unique persistent thread - every conversation made with friday
+THREAD_ID = "friday-main"
 
-def get_checkpointer(db_path: str = "./data/cardinal_memory.db") -> SqliteSaver:
+def get_checkpointer(db_path: str = "./data/friday_memory.db") -> SqliteSaver:
     """
     Creates and returns the SQLite checkpointer
     - Automatically create the folder data/
@@ -31,7 +31,7 @@ def get_session_config() -> dict:
     The configuration that has to be passed to the agent.invoke()
     and agent.stream().
 
-    Identifies Cardinal's the persistent session
+    Identifies Friday's the persistent session
     """
     return {"configurable": {"thread_id": THREAD_ID}}
 # #enddef get_session_config

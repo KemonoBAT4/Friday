@@ -1,6 +1,6 @@
 
 """
-core/llm.py - Cardinal's LLM backend
+core/llm.py - Friday's LLM backend
 
 Selection logic
     1. ANTHROPIC_API_KEY set + Ollama reachable

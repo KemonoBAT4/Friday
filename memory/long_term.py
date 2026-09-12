@@ -19,7 +19,7 @@ from chromadb.utils.embedding_functions import SentenceTransformerEmbeddingFunct
 
 class LongTermMemory:
     """
-    Vector store persistente per la memoria semantica di Cardinal.
+    Vector store persistente per la memoria semantica di Friday.
 
     Ogni memoria è un testo breve con metadati (timestamp, tipo).
     La ricerca avviene per similarità semantica tramite sentence-transformers.
@@ -43,7 +43,7 @@ class LongTermMemory:
                 model_name="all-MiniLM-L6-v2"
             )
             self._collection = self._client.get_or_create_collection(
-                name="cardinal_memories",
+                name="friday_memories",
                 embedding_function=self._ef,
             )
         return self._collection
@@ -56,7 +56,7 @@ class LongTermMemory:
 
         Args:
             text:        contenuto della memoria
-                         es. "L'utente lavora su un progetto chiamato Cardinal"
+                         es. "L'utente lavora su un progetto chiamato Friday"
             memory_type: categoria — 'fact', 'preference', 'event', 'summary'
         """
         self._get_collection().add(
@@ -77,7 +77,7 @@ class LongTermMemory:
         """
         # Controllo rapido senza inizializzare il modello
         try:
-            existing = self._client.get_collection("cardinal_memories")
+            existing = self._client.get_collection("friday_memories")
             if existing.count() == 0:
                 return []
         except Exception:
@@ -92,6 +92,6 @@ class LongTermMemory:
     def count(self) -> int:
         """Numero di memorie salvate, senza caricare il modello."""
         try:
-            return self._client.get_collection("cardinal_memories").count()
+            return self._client.get_collection("friday_memories").count()
         except Exception:
             return 0

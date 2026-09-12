@@ -1,8 +1,8 @@
 """
-interfaces/cli.py - Cardinal's CLI with Rich
+interfaces/cli.py - Friday's CLI with Rich
 
 Uses the persistent session (fixed THREAD_ID) instead of a random uuid,
-so Cardinal remembers the conversation even after restart.
+so Friday remembers the conversation even after restart.
 After each response, it extracts relevant facts from the long-term memory.
 """
 
@@ -34,7 +34,7 @@ def run_cli(agent, memory_manager=None, llm=None) -> None:
     config = get_session_config()
 
     console.print(Panel(
-        Text("C A R D I N A L", justify = "center", style = "bold white"),
+        Text("F R I D A Y", justify = "center", style = "bold white"),
         subtitle     = "[dim]Scrivi [bold]exit[/bold] per uscire[/dim]",
         border_style = "bright_blue",
         padding      = (1, 4),
@@ -67,7 +67,7 @@ def run_cli(agent, memory_manager=None, llm=None) -> None:
             continue
         # #endif
 
-        with console.status("[dim]Cardinal sta elaborando...[/dim]", spinner="dots"):
+        with console.status("[dim]Friday sta elaborando...[/dim]", spinner="dots"):
             try:
                 result = agent.invoke(
                     {"messages": [HumanMessage(content=user_input)]},
@@ -88,7 +88,7 @@ def run_cli(agent, memory_manager=None, llm=None) -> None:
         console.print()
         console.print(Panel(
             Markdown(response_text),
-            title="[bold bright_blue]Cardinal[/bold bright_blue]",
+            title="[bold bright_blue]Friday[/bold bright_blue]",
             border_style="bright_blue",
             padding=(0, 2),
         ))
